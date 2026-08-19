@@ -1,0 +1,25 @@
+{
+  "name": "@neuroflame/epic-connector",
+  "version": "0.1.0",
+  "description": "Epic FHIR clinical + imaging connector for a NeuroFLAME (React/Electron) client. Design reference: NeuroFLAME_Epic_Integration_Pilot.docx.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "ui": "npm run build && node ui/server.js"
+  },
+  "dependencies": {
+    "jose": "^5.9.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.9.0",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.4"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

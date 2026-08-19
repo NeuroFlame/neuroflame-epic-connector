@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NeuroFLAME Epic Connector — Cohort Builder</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<header>
+  <h1>Cohort Builder</h1>
+  <p class="subtitle">Filter and build a study cohort against the Epic connector's <code>CohortBuilder</code> — demo UI, not part of the connector's package API.</p>
+</header>
+
+<main>
+  <form id="cohort-form">
+    <section class="card">
+      <h2>1. Data source</h2>
+      <div class="radio-row">
+        <label><input type="radio" name="dataSource" value="synthetic" checked /> Synthetic roster (offline demo, 10 subjects)</label>
+        <label><input type="radio" name="dataSource" value="epic" /> Real Epic connection</label>
+      </div>
+      <div id="epic-fields" class="hidden">
+        <p class="hint">Requires a registered Epic backend-services app. Nothing here is written to disk — held in memory for this request only. See the connector README for setup.</p>
+        <label>Token URL <input type="text" name="tokenUrl" placeholder="https://fhir.epic.com/interconnect-fhir-oauth/oauth2/token" /></label>
+        <label>Client ID <input type="text" name="clientId" placeholder="non-production client id" /></label>
+        <label>FHIR base URL <input type="text" name="fhirBaseUrl" placeholder="https://fhir.epic.com/interconnect-fhir-oauth/api/FHIR/R4" /></label>
+        <label>DICOMweb base URL (optional) <input type="text" name="dicomWebBaseUrl" /></label>
+        <label>Private key (PKCS8 PEM) <textarea name="privateKeyPem" rows="4" placeholder="-----BEGIN PRIVATE KEY-----"></textarea></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Cohort criteria</h2>
+      <label>Study ID <input type="text" name="id" placeholder="auto-generated if blank" /></label>
+
+      <div class="grid-2">
+        <label>Min age <input type="number" name="ageMin" placeholder="e.g. 18" /></label>
+        <label>Max age <input type="number" name="ageMax" placeholder="e.g. 90" /></label>
+      </div>
+      <label>As-of date (age reference) <input type="date" name="asOfDate" /></label>
+
+      <h3>Diagnosis groups <span class="hint">(a subject must match at least one to be included)</span></h3>
+      <div id="diagnosis-groups"></div>
+      <button type="button" id="add-group" class="secondary">+ Add diagnosis group</button>
+
+      <h3>Exclusion codes <span class="hint">(matching any of these excludes a subject outright)</span></h3>
+      <div id="exclusion-codes" class="checkbox-list"></div>
+
+      <h3>Imaging</h3>
+      <label>Modality <input type="text" name="modality" value="MR" /></label>
+      <div id="measurement-codes" class="checkbox-list"></div>
+    </section>
+
+    <button type="submit" id="submit-btn">Build cohort</button>
+  </form>
+
+  <section id="results" class="card hidden">
+    <h2>Results</h2>
+    <div id="summary"></div>
+    <div class="results-grid">
+      <div>
+        <h3>Included</h3>
+        <table id="included-table"><thead></thead><tbody></tbody></table>
+      </div>
+      <div>
+        <h3>Excluded</h3>
+        <table id="excluded-table"><thead><tr><th>Subject</th><th>Reason</th></tr></thead><tbody></tbody></table>
+      </div>
+    </div>
+    <div class="downloads">
+      <button type="button" id="download-manifest" class="secondary">Download manifest.json</button>
+      <button type="button" id="download-csv" class="secondary">Download cohort.csv</button>
+    </div>
+  </section>
+
+  <section id="error-box" class="card error hidden"></section>
+</main>
+
+<template id="diagnosis-group-row">
+  <div class="group-row">
+    <input type="text" class="group-name" placeholder="group name, e.g. depression" />
+    <div class="group-codes checkbox-list"></div>
+    <button type="button" class="remove-group secondary">Remove</button>
+  </div>
+</template>
+
+<script src="/app.js"></script>
+</body>
+</html>
